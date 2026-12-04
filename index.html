@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closetly | Digital Wardrobe Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h2>Closetly<span>.</span></h2>
+
+        <nav>
+            <button onclick="showSection('wardrobe')">Wardrobe</button>
+            <button onclick="showSection('outfits')">Outfits</button>
+            <button onclick="showSection('calendar')">Calendar</button>
+            <button id="themeBtn">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- WARDROBE SECTION -->
+        <section id="wardrobe" class="section active">
+
+            <h1>My Wardrobe</h1>
+            <p class="subtitle">Organize your clothes. Create your style.</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Clothing</h3>
+                    <h2 id="totalItems">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Saved Outfits</h3>
+                    <h2 id="totalOutfits">0</h2>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2>Add New Clothing</h2>
+
+                <form id="clothingForm">
+
+                    <label for="itemName">Clothing Name</label>
+                    <input type="text" id="itemName"
+                        placeholder="Enter clothing name" required>
+
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Tops</option>
+                        <option>Bottoms</option>
+                        <option>Dresses</option>
+                        <option>Outerwear</option>
+                        <option>Shoes</option>
+                        <option>Accessories</option>
+                    </select>
+
+                    <label for="color">Color</label>
+                    <input type="text" id="color"
+                        placeholder="Enter color">
+
+                    <label for="image">Image URL</label>
+                    <input type="url" id="image"
+                        placeholder="Paste image URL">
+
+                    <button type="submit" class="add-btn">
+                        + Add Clothing
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="search"
+                    placeholder="Search clothing...">
+
+                <select id="filter">
+                    <option value="All">All Categories</option>
+                    <option>Tops</option>
+                    <option>Bottoms</option>
+                    <option>Dresses</option>
+                    <option>Outerwear</option>
+                    <option>Shoes</option>
+                    <option>Accessories</option>
+                </select>
+            </div>
+
+            <div id="clothingList" class="clothing-grid"></div>
+
+        </section>
+
+        <!-- OUTFIT SECTION -->
+        <section id="outfits" class="section">
+
+            <h1>Outfit Planner</h1>
+            <p class="subtitle">Create your favourite combinations.</p>
+
+            <input type="text" id="outfitName"
+                placeholder="Enter outfit name">
+
+            <select id="outfitOccasion">
+                <option>Everyday</option>
+                <option>College</option>
+                <option>Party</option>
+                <option>Work</option>
+                <option>Travel</option>
+            </select>
+
+            <h3>Select Clothing Items</h3>
+
+            <div id="outfitChoices" class="clothing-grid"></div>
+
+            <button id="saveOutfit" class="add-btn">
+                Save Outfit
+            </button>
+
+            <h2>My Saved Outfits</h2>
+
+            <div id="outfitList" class="clothing-grid"></div>
+
+        </section>
+
+        <!-- CALENDAR SECTION -->
+        <section id="calendar" class="section">
+
+            <h1>Outfit Calendar</h1>
+            <p class="subtitle">Plan your daily outfits.</p>
+
+            <label for="planDate">Choose Date</label>
+            <input type="date" id="planDate">
+
+            <label for="planOutfit">Choose Outfit</label>
+            <select id="planOutfit"></select>
+
+            <button id="scheduleBtn" class="add-btn">
+                Schedule Outfit
+            </button>
+
+            <div id="scheduleList"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Closetly © 2026 | Digital Wardrobe Planner</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
